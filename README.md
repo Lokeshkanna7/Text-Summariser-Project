@@ -2,6 +2,10 @@
 
 A modular Python project for building a text summarization workflow. The checked-in entry point currently orchestrates data ingestion and validation.
 
+## What indicates success?
+
+Follow `main.py` into `src/textSummarizer/components/`. Inspect `config/config.yaml` for the archive source and `artifacts/data_validation/status.txt` for the split check. Confirm train, test and validation directories individually. Directory presence says nothing about empty records, cross-split duplicates or summary quality. Inspect archive contents before extraction.
+
 ## Architecture
 
 ```mermaid
@@ -50,4 +54,4 @@ Use an isolated Python environment. The configured download requires network acc
 ## Limitations and next steps
 The current orchestration does not establish an end-to-end inference service or measured ROUGE results. Complete and verify transformation, model training, evaluation and inference stages; pin dependencies and test the dataset source. Setup and model training were not executed during this review.
 
-Author: [Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7)
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
