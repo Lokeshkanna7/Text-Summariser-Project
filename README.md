@@ -1,48 +1,57 @@
-# Text-Summariser-Project
-End-to-End Text Summarization Project
-This project focuses on developing and deploying a scalable, secure, and high-performance text summarization solution. By leveraging AWS services, automation tools, and containerization technologies, we achieved a streamlined deployment process and delivered a robust summarization tool.
+# Text Summariser — NLP Pipeline
 
-Key Features:
-Scalable and Secure Deployment: Utilized AWS EC2 instances and IAM roles to ensure high availability, optimized performance, and secure operations.
+A modular Python project for building a text summarization workflow. The checked-in entry point currently orchestrates data ingestion and validation.
 
-Automated CI/CD Pipeline: Implemented GitHub Actions for automated workflows, reducing manual intervention and accelerating release cycles.
+## What indicates success?
 
-Containerization with Docker: Leveraged Docker to standardize the environment and ensure seamless deployment across various platforms.
+Follow `main.py` into `src/textSummarizer/components/`. Inspect `config/config.yaml` for the archive source and `artifacts/data_validation/status.txt` for the split check. Confirm train, test and validation directories individually. Directory presence says nothing about empty records, cross-split duplicates or summary quality. Inspect archive contents before extraction.
 
-Performance Optimization: Conducted rigorous performance tuning to enhance response time and user experience.
+## Architecture
 
-User-Friendly Interface: Delivered a tool that integrates seamlessly with existing systems, providing an intuitive and efficient summarization experience.
+```mermaid
+flowchart TD
+ A[config/config.yaml] --> B[Data ingestion pipeline]
+ C[Configured ZIP source] --> B
+ B --> D[artifacts/data_ingestion]
+ D --> E[Data validation pipeline]
+ E --> F[Check train test validation folders]
+ F --> G[Validation status file]
+ B --> H[Logging and exceptions]
+ E --> H
+```
 
-Technologies Used:
+## Implementation status
 
-Cloud Infrastructure: AWS EC2, IAM
+| Component | Evidence |
+| --- | --- |
+| Data ingestion | Imported and invoked by main.py |
+| Validation | Imported and invoked by main.py |
+| Configuration | config/config.yaml defines source and artifact paths |
+| Model training and evaluation | Not established by the inspected entry point |
+| Application | app.py is empty in the inspected revision |
 
-Automation: GitHub Actions
+## Repository map
 
-Containerization: Docker
+- main.py: orchestrates ingestion and validation with exception logging.
+- config/config.yaml: artifact paths, dataset source and required splits.
+- src/textSummarizer: Python package.
+- research: exploratory work.
+- requirements.txt and setup.py: dependency and package metadata.
+- Dockerfile and .github: deployment-related files, not validated here.
 
-Programming Languages: Python
+## Getting started
 
-Deployment: CI/CD workflows and collaborative development
+```bash
+git clone https://github.com/Lokeshkanna7/Text-Summariser-Project.git
+cd Text-Summariser-Project
+pip install -r requirements.txt
+pip install -e .
+python main.py
+```
 
-This repository showcases the full lifecycle of the text summarization project, from development to deployment, emphasizing scalability, reliability, and efficiency.
+Use an isolated Python environment. The configured download requires network access. Review the upstream dataset terms before downloading or redistributing it.
 
+## Limitations and next steps
+The current orchestration does not establish an end-to-end inference service or measured ROUGE results. Complete and verify transformation, model training, evaluation and inference stages; pin dependencies and test the dataset source. Setup and model training were not executed during this review.
 
-
-## Workflow
-1.Update config.yaml
-
-2.Update params.yaml
-
-3.Update entity
-
-4.Update the configuration manager in src config
-
-5.update the conponents
-
-6.update the pipeline
-
-7.update the main.py
-
-8.update the app.py
-
+[Lokesh Kanna Rajaram](https://github.com/Lokeshkanna7) · [LinkedIn](https://www.linkedin.com/in/lokeshkannarajaram/) · [Portfolio](https://lokeshkanna7.github.io/Lokesh-kanna-rajaram/)
